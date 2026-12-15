@@ -1,0 +1,44 @@
+@use 'sass:math';
+@forward 'tokens';
+@use 'tokens' as *;
+
+/// Applies the content at or below the given viewport width.
+@mixin mq($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Horizontal page gutter that scales from the SP value up to the design value at 1440px.
+@function gutter() {
+  @return clamp(#{$gutter-min}, #{math.div($gutter-max, $design-width) * 100}vw, #{$gutter-max});
+}
+
+/// Centers the content and keeps it within the design content width.
+@mixin container {
+  width: 100%;
+  max-width: $content-width + $gutter-max * 2;
+  margin-inline: auto;
+  padding-inline: gutter();
+}
+
+@mixin section-space($desktop: $section-space, $sp: $section-space-sp) {
+  padding-block: $desktop;
+
+  @include mq($bp-sp) {
+    padding-block: $sp;
+  }
+}
+
+@mixin glow-text($blur) {
+  text-shadow: 0 0 $blur $color-glow;
+}
+
+@mixin gradient-red {
+  background-image: linear-gradient(to right, $color-red, $color-red-light);
+}
+
+/// Red hairline frame shared by cards, badges and the portrait.
+@mixin neon-frame {
+  border: 1px solid $color-border-red;
+}

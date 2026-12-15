@@ -1,0 +1,104 @@
+---
+import dot from '../assets/images/dot.svg';
+import { representative, sectionIds } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+
+const points = ['尖ったプライドと確かな技術', 'ガラスというキャンバス'] as const;
+---
+
+<section class="about" id={sectionIds.about}>
+  <div class="about__inner">
+    <SectionHeading en="ABOUT US" ja="我々の流儀" variant="neon" />
+    <p class="about__copy">
+      <span class="phrase">「なぜこの色なのか？</span>
+      <span class="phrase">なぜこの仕事なのか？」</span>
+    </p>
+    <div class="about__text">
+      <p>派手な色には、理由がある。誰よりも目立ち、誰よりも確かな仕事で応えるという覚悟だ。</p>
+      <p>
+        ガラスは建物の表情を決めるキャンバス。我々は一枚のガラスに、技術とプライドのすべてを懸ける。
+      </p>
+    </div>
+    <ul class="about__points">
+      {points.map((point) => (
+        <li class="about__point">
+          <img src={dot.src} width={dot.width} height={dot.height} alt="" />
+          {point}
+        </li>
+      ))}
+    </ul>
+    <p class="about__signature">
+      <span class="phrase">
+        {representative.role}・{representative.name}｜
+      </span>
+      <span class="phrase">{representative.qualifications}</span>
+    </p>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .about {
+    background-color: $color-bg;
+    @include section-space;
+
+    &__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      text-align: center;
+      @include container;
+
+      @include mq($bp-sp) {
+        gap: 36px;
+      }
+    }
+
+    &__copy {
+      font-size: clamp(22px, 2.08vw, 30px);
+      font-weight: $weight-black;
+      line-height: 1.7;
+    }
+
+    &__text {
+      color: $color-text-muted;
+      font-size: 15px;
+      line-height: 2.3;
+
+      @include mq($bp-sp) {
+        line-height: 2;
+        text-align: left;
+      }
+    }
+
+    &__points {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+
+      @include mq($bp-sp) {
+        gap: 12px;
+      }
+    }
+
+    &__point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: $weight-bold;
+      line-height: 1.45;
+      @include neon-frame;
+    }
+
+    &__signature {
+      color: $color-text-muted;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  }
+</style>

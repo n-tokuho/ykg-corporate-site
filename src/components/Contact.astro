@@ -1,0 +1,131 @@
+---
+import { contact, sectionIds } from '../config/site';
+import ArrowLink from './ArrowLink.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="contact" id={sectionIds.contact}>
+  <div class="contact__inner">
+    <div class="contact__info">
+      <SectionHeading en="CONTACT" ja="お問い合わせ" variant="bar" />
+      <p class="contact__lead">
+        お見積り・ご相談は無料。
+        <br />
+        まずはお気軽にご連絡ください。
+      </p>
+      <a class="contact__tel" href={contact.telHref}>
+        {contact.tel}
+      </a>
+      <p class="contact__note">{contact.hours}</p>
+      <p class="contact__note">
+        <span class="phrase">
+          {contact.postalCode} {contact.address}｜
+        </span>
+        <a class="contact__mail phrase" href={contact.emailHref}>
+          {contact.email}
+        </a>
+      </p>
+    </div>
+    <div class="contact__form">
+      <h3 class="contact__form-title">フォームからのお問い合わせ</h3>
+      <p class="contact__form-text">
+        お名前・メールアドレス・お問い合わせ内容をご記入のうえ送信してください。内容を確認し、担当者よりご連絡いたします。
+      </p>
+      <ArrowLink href={contact.formHref} variant="pink" external={contact.isExternalForm}>
+        お問い合わせフォームへ
+      </ArrowLink>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .contact {
+    background-color: $color-bg;
+    @include section-space(110px);
+
+    &__inner {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(40px, 6.94vw, 100px);
+      @include container;
+
+      @include mq($bp-tablet) {
+        flex-direction: column;
+      }
+    }
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+
+      @include mq($bp-sp) {
+        gap: 20px;
+      }
+    }
+
+    &__lead {
+      color: $color-text-muted;
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    &__tel {
+      font-family: $font-heading-en;
+      font-size: clamp(32px, 3.06vw, 44px);
+      font-weight: $weight-black;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    &__note {
+      color: $color-text-muted;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    &__mail {
+      transition: color $transition-base;
+
+      &:hover {
+        color: $color-text;
+      }
+    }
+
+    &__form {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      min-width: 0;
+      padding: 40px;
+      border: 1px solid $color-border-field;
+      background-color: $color-bg-panel;
+
+      @include mq($bp-tablet) {
+        width: 100%;
+      }
+
+      @include mq($bp-sp) {
+        padding: 28px 24px;
+      }
+    }
+
+    &__form-title {
+      font-size: 20px;
+      font-weight: $weight-black;
+      line-height: 1.45;
+    }
+
+    &__form-text {
+      color: $color-text-muted;
+      font-size: 14px;
+      line-height: 2;
+    }
+  }
+</style>

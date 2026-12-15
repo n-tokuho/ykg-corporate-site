@@ -1,0 +1,39 @@
+---
+import '@fontsource/noto-sans-jp/400.css';
+import '@fontsource/noto-sans-jp/700.css';
+import '@fontsource/noto-sans-jp/900.css';
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/archivo/900.css';
+import '../styles/global.scss';
+import { site } from '../config/site';
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const { title = site.title, description = site.description } = Astro.props;
+
+// 本番URL(SITE_URL)が設定されている場合のみ絶対URLのcanonicalを出力する
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.companyName} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="format-detection" content="telephone=no" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

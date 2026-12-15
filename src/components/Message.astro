@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import glowRed from '../assets/images/glow-red.svg';
+import portraitImage from '../assets/images/portrait.jpg';
+import { representative, sectionIds } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="message" id={sectionIds.message}>
+  <div class="message__glow" aria-hidden="true">
+    <img src={glowRed.src} alt="" loading="lazy" />
+  </div>
+  <div class="message__inner">
+    <SectionHeading en="MESSAGE" ja="代表メッセージ" variant="neon" />
+    <div class="message__body">
+      <div class="message__portrait">
+        <Image
+          src={portraitImage}
+          alt={`${representative.role} ${representative.name}`}
+          widths={[380, 760]}
+          sizes="(max-width: 767px) 100vw, 380px"
+        />
+      </div>
+      <div class="message__text">
+        <h3 class="message__title">
+          本気のやつには、
+          <br />
+          全部渡す。
+        </h3>
+        <span class="message__rule" aria-hidden="true"></span>
+        <div class="message__paragraphs">
+          <p>
+            ガラスの仕事は、ごまかしが効かない。ミリ単位のズレが、仕上がりのすべてを決める。だから俺たちは、肩書きじゃなく技術で語る。学歴も経歴も関係ない。本気で飛び込んでくる人間には、持っている技術をすべて渡すし、ちゃんと稼げるようにする。
+          </p>
+          <p>青いだけのガラス屋で終わるか、東京の景色を変える側に回るか。決めるのは、あなただ。</p>
+        </div>
+        <div class="message__signature">
+          <p class="message__name">
+            <span class="message__role">{representative.role}</span>
+            <span class="message__name-ja">{representative.name}</span>
+          </p>
+          <p class="message__name-en" lang="en">
+            {representative.nameEn}
+          </p>
+          <p class="message__qualifications">{representative.qualifications}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use 'sass:math';
+  @use '../styles/mixins' as *;
+
+  .message {
+    position: relative;
+    overflow: clip;
+    background-color: $color-bg-message;
+    @include section-space;
+
+    &__glow {
+      position: absolute;
+      top: 200px;
+      left: math.div(-120px, $design-width) * 100%;
+      width: 600px;
+      height: 600px;
+      pointer-events: none;
+
+      img {
+        position: absolute;
+        inset: -46.67%;
+        width: 193.34%;
+        max-width: none;
+        height: 193.34%;
+      }
+    }
+
+    &__inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 52px;
+      @include container;
+
+      @include mq($bp-sp) {
+        gap: 36px;
+      }
+    }
+
+    &__body {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(32px, 5vw, 72px);
+      width: 100%;
+
+      @include mq($bp-sp) {
+        flex-direction: column;
+      }
+    }
+
+    &__portrait {
+      flex-shrink: 0;
+      width: min(380px, 38%);
+      aspect-ratio: 380 / 460;
+      box-shadow: 0 0 20px $color-glow;
+      @include neon-frame;
+
+      @include mq($bp-sp) {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &__text {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 26px;
+      min-width: 0;
+    }
+
+    &__title {
+      font-size: clamp(26px, 2.22vw, 32px);
+      font-weight: $weight-black;
+      line-height: 1.65;
+      @include glow-text(20px);
+    }
+
+    &__rule {
+      width: 64px;
+      height: 2px;
+      @include gradient-red;
+    }
+
+    &__paragraphs {
+      color: $color-text-muted;
+      font-size: 15px;
+      line-height: 2.3;
+
+      @include mq($bp-sp) {
+        line-height: 2;
+      }
+    }
+
+    &__signature {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__name {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    &__role {
+      color: $color-text-muted;
+      font-size: 13px;
+    }
+
+    &__name-ja {
+      font-size: 24px;
+      font-weight: $weight-black;
+      line-height: 1.45;
+    }
+
+    &__name-en {
+      color: $color-red;
+      font-family: $font-display;
+      font-size: 16px;
+      letter-spacing: 0.24em;
+      line-height: 1.2;
+      @include glow-text(10px);
+    }
+
+    &__qualifications {
+      color: $color-text-muted;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+</style>

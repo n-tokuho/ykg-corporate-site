@@ -1,0 +1,198 @@
+---
+import { sectionIds } from '../config/site';
+import { recruitLead, recruitPoints, recruitRequirements } from '../data/recruit';
+import ArrowLink from './ArrowLink.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="recruit" id={sectionIds.recruit}>
+  <span class="recruit__deco" aria-hidden="true"></span>
+  <div class="recruit__inner">
+    <SectionHeading en="RECRUIT" ja="採用情報" variant="bar" />
+    <p class="recruit__lead">
+      {recruitLead.map((line) => (
+        <span class="recruit__line">{line}</span>
+      ))}
+    </p>
+    <ul class="recruit__points">
+      {recruitPoints.map((point) => (
+        <li class="recruit__point">
+          <span
+            class:list={['recruit__point-number', `recruit__point-number--${point.accent}`]}
+            aria-hidden="true"
+          >
+            {point.number}
+          </span>
+          <p class="recruit__point-text">
+            {point.lines.map((line) => (
+              <span class="phrase">{line}</span>
+            ))}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <div class="recruit__requirements">
+      <h3 class="recruit__requirements-title">募集要項</h3>
+      <dl class="recruit__table">
+        {recruitRequirements.map((requirement) => (
+          <div class="recruit__row">
+            <dt class="recruit__term">{requirement.term}</dt>
+            <dd class="recruit__description">{requirement.description}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <ArrowLink href={`#${sectionIds.contact}`} variant="solid">
+      仲間に入る（応募する）
+    </ArrowLink>
+  </div>
+</section>
+
+<style lang="scss">
+  @use 'sass:math';
+  @use '../styles/mixins' as *;
+
+  .recruit {
+    position: relative;
+    overflow: clip;
+    background-color: $color-bg-recruit;
+    @include section-space(110px);
+
+    // 背景を斜めに横切る赤い帯の装飾
+    &__deco {
+      position: absolute;
+      top: 50%;
+      left: math.div(951px, $design-width) * 100%;
+      width: 300px;
+      height: 1800px;
+      background-color: rgba($color-red, 0.08);
+      transform: translate(-50%, -50%) rotate(24deg);
+      pointer-events: none;
+
+      @include mq($bp-sp) {
+        width: 160px;
+      }
+    }
+
+    &__inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 56px;
+      @include container;
+
+      @include mq($bp-sp) {
+        gap: 40px;
+      }
+    }
+
+    &__lead {
+      // SPでも2行目が1行に収まるよう、画面幅に合わせて縮める
+      font-size: clamp(18px, 5.6vw, 40px);
+      font-weight: $weight-black;
+      line-height: 1.65;
+    }
+
+    &__line {
+      display: block;
+    }
+
+    &__points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      width: 100%;
+
+      @include mq($bp-tablet) {
+        gap: 20px;
+      }
+
+      @include mq($bp-sp) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+    }
+
+    &__point {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 30px 32px 36px;
+      background-color: $color-bg-panel;
+
+      @include mq($bp-tablet) {
+        padding: 24px 24px 28px;
+      }
+    }
+
+    &__point-number {
+      font-family: $font-heading-en;
+      font-size: 32px;
+      font-weight: $weight-black;
+      line-height: 1.1;
+
+      &--pink {
+        color: $color-pink;
+      }
+
+      &--red {
+        color: $color-red;
+      }
+    }
+
+    &__point-text {
+      font-size: 17px;
+      font-weight: $weight-bold;
+      line-height: 1.7;
+
+      @include mq($bp-tablet) {
+        font-size: 15px;
+      }
+    }
+
+    &__requirements {
+      width: 100%;
+    }
+
+    &__requirements-title {
+      font-size: 20px;
+      font-weight: $weight-black;
+      line-height: 1.45;
+    }
+
+    &__table {
+      border-top: 1px solid $color-border-subtle;
+    }
+
+    &__row {
+      display: flex;
+      align-items: flex-start;
+      gap: 48px;
+      padding-block: 24px;
+      border-bottom: 1px solid $color-border-subtle;
+      font-size: 15px;
+      line-height: 1.6;
+
+      @include mq($bp-sp) {
+        gap: 16px;
+        padding-block: 18px;
+      }
+    }
+
+    &__term {
+      flex-shrink: 0;
+      width: 100px;
+      color: $color-pink;
+      font-weight: $weight-bold;
+
+      @include mq($bp-sp) {
+        width: 64px;
+      }
+    }
+
+    &__description {
+      margin: 0;
+    }
+  }
+</style>
