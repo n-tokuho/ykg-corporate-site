@@ -10,15 +10,12 @@ export type RecruitRequirement = {
   description: string;
 };
 
-export const recruitLead: readonly string[] = [
-  '生半可な仕事はするな。',
-  'でも、最高に稼げるプロになれ。',
-];
+export const recruitLead: readonly string[] = ['確かな技術を身につけ、', '長く活躍できるプロへ。'];
 
 export const recruitPoints: readonly RecruitPoint[] = [
-  { number: '01', accent: 'pink', lines: ['未経験からでも一目置かれる', '職人技が身につく'] },
-  { number: '02', accent: 'red', lines: ['年齢・経歴関係なし、', '実力と成果を正当に評価'] },
-  { number: '03', accent: 'pink', lines: ['黒とピンクが目印の、', '型にハマらない自由な社風'] },
+  { number: '01', accent: 'pink', lines: ['未経験からでも', '確かな技術が身につく'] },
+  { number: '02', accent: 'red', lines: ['経歴を問わず、', '実力と成果を正当に評価'] },
+  { number: '03', accent: 'pink', lines: ['意見を出しやすい、', '風通しのよい職場'] },
 ];
 
 export const recruitRequirements: readonly RecruitRequirement[] = [

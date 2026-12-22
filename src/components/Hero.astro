@@ -7,7 +7,7 @@ import heroImage from '../assets/images/hero.jpg';
 import { sectionIds, site } from '../config/site';
 import ArrowLink from './ArrowLink.astro';
 
-const badges = ['未経験歓迎', '実力主義で稼げる', '自由な社風'] as const;
+const badges = ['未経験歓迎', '実力・成果を正当に評価', '風通しのよい職場'] as const;
 ---
 
 <section class="hero">
@@ -36,17 +36,18 @@ const badges = ['未経験歓迎', '実力主義で稼げる', '自由な社風'
       {site.tagline}
     </p>
     <h1 class="hero__title">
-      <span class="phrase">街で一番、</span>
       <span class="phrase">
-        <em class="hero__accent">ギラつく</em>仕事。
+        <em class="hero__accent">確かな技術</em>で、
       </span>
+      <span class="phrase">街の景色をつくる。</span>
     </h1>
     <span class="hero__rule" aria-hidden="true"></span>
     <p class="hero__lead">
-      "青いだけのガラス屋に、何ができる。"
+      <span class="phrase">マンション・オフィス・店舗のガラス工事を、</span>
+      <span class="phrase">東京都内および近郊で承っております。</span>
       <br />
-      <span class="phrase">黒と赤のYKGで、</span>
-      <span class="phrase">技術も稼ぎも派手に光らせろ。</span>
+      <span class="phrase">確かな技術と丁寧な施工で、</span>
+      <span class="phrase">安全で美しい仕上がりをお届けします。</span>
     </p>
     <ul class="hero__badges">
       {badges.map((badge) => (

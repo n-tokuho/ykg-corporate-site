@@ -1,7 +1,12 @@
 {
   "name": "ykg-corporate-site",
   "compatibility_date": "2026-12-22",
+  // ダッシュボードのプレビュー用ビルドコマンドが反映されないため、wrangler自身にビルドさせてdistを必ず用意する
+  "build": {
+    "command": "npm run build",
+  },
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+  },
+  "previews": {},
 }
