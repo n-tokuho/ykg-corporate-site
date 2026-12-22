@@ -1,0 +1,210 @@
+---
+import { headerCta, headerNav, site } from '../config/site';
+
+const NAV_ID = 'global-nav';
+---
+
+<header class="header" data-header>
+  <div class="header__inner">
+    <a class="header__logo" href="/" aria-label={`${site.companyName} トップページ`}>
+      <span class="header__brand">{site.brand}</span>
+      <span class="header__tagline">{site.tagline}</span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-controls={NAV_ID}
+      aria-expanded="false"
+      data-menu-toggle
+    >
+      <span class="visually-hidden">メニューを開閉する</span>
+      <span class="header__toggle-bar" aria-hidden="true"></span>
+      <span class="header__toggle-bar" aria-hidden="true"></span>
+      <span class="header__toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav class="header__nav" id={NAV_ID} aria-label="グローバルナビゲーション" data-menu>
+      <ul class="header__list">
+        {headerNav.map((item) => (
+          <li>
+            <a class="header__link" href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="header__cta" href={headerCta.href}>
+        {headerCta.label}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initMenu } from '../scripts/menu';
+
+  initMenu();
+</script>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid $color-border-red;
+    background-color: $color-bg;
+
+    &__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: $header-height;
+      padding-inline: clamp(#{$gutter-min}, 4.17vw, 60px);
+
+      @include mq($bp-sp) {
+        height: $header-height-sp;
+      }
+    }
+
+    &__logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: $font-display;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    &__brand {
+      font-size: 34px;
+      letter-spacing: 0.1em;
+      @include glow-text(12px);
+
+      @include mq($bp-sp) {
+        font-size: 28px;
+      }
+    }
+
+    &__tagline {
+      color: $color-red;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+
+      @include mq($bp-sp) {
+        font-size: 11px;
+      }
+    }
+
+    &__nav {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+
+      @include mq($bp-sp) {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 24px $gutter-min 32px;
+        border-bottom: 1px solid $color-border-red;
+        background-color: $color-bg;
+
+        &[data-open] {
+          display: flex;
+        }
+      }
+    }
+
+    &__list {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+
+      @include mq($bp-sp) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+    }
+
+    &__link {
+      font-size: 14px;
+      font-weight: $weight-bold;
+      transition: color $transition-base;
+
+      &:hover {
+        color: $color-red-light;
+      }
+
+      @include mq($bp-sp) {
+        display: block;
+        padding-block: 14px;
+        border-bottom: 1px solid $color-border-subtle;
+        font-size: 15px;
+      }
+    }
+
+    &__cta {
+      padding: 14px 32px;
+      box-shadow: 0 0 16px $color-glow;
+      font-size: 14px;
+      font-weight: $weight-bold;
+      line-height: 1.45;
+      text-align: center;
+      transition: filter $transition-base;
+      @include gradient-red;
+
+      &:hover {
+        filter: brightness(1.15);
+      }
+    }
+
+    &__toggle {
+      display: none;
+
+      @include mq($bp-sp) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        margin-right: -10px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+
+      &[aria-expanded='true'] {
+        .header__toggle-bar:nth-child(2) {
+          transform: translateY(8px) rotate(45deg);
+        }
+
+        .header__toggle-bar:nth-child(3) {
+          opacity: 0;
+        }
+
+        .header__toggle-bar:nth-child(4) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+      }
+    }
+
+    &__toggle-bar {
+      width: 24px;
+      height: 2px;
+      background-color: $color-text;
+      transition:
+        transform $transition-base,
+        opacity $transition-base;
+    }
+  }
+</style>

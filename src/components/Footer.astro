@@ -1,0 +1,91 @@
+---
+import { footerNav, site } from '../config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__logo" lang="en">
+      {site.brand} {site.tagline}
+    </p>
+    <div class="footer__nav">
+      <ul class="footer__list">
+        {footerNav.map((item) => (
+          <li>
+            {item.href ? (
+              <a class="footer__link" href={item.href}>
+                {item.label}
+              </a>
+            ) : (
+              item.label
+            )}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <small class="footer__copyright">
+          © {currentYear} {site.legalNameEn}
+        </small>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .footer {
+    border-top: 1px solid $color-border-red;
+    background-color: $color-bg-footer;
+
+    &__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 40px;
+      padding-block: 36px;
+      @include container;
+
+      @include mq($bp-sp) {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    &__logo {
+      font-family: $font-display;
+      font-size: 18px;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      @include glow-text(10px);
+    }
+
+    &__nav,
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 40px;
+    }
+
+    &__nav {
+      color: $color-text-muted;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    &__link {
+      transition: color $transition-base;
+
+      &:hover {
+        color: $color-text;
+      }
+    }
+
+    &__copyright {
+      font-size: inherit;
+    }
+  }
+</style>

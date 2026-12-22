@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import dot from '../assets/images/dot-small.svg';
+import glowPink from '../assets/images/glow-pink.svg';
+import glowRed from '../assets/images/glow-red.svg';
+import heroImage from '../assets/images/hero.jpg';
+import { sectionIds, site } from '../config/site';
+import ArrowLink from './ArrowLink.astro';
+
+const badges = ['未経験歓迎', '実力主義で稼げる', '自由な社風'] as const;
+---
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <Image
+      class="hero__image"
+      src={heroImage}
+      alt=""
+      widths={[768, 1280, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="hero__glow hero__glow--pink" aria-hidden="true">
+    <img src={glowPink.src} alt="" />
+  </div>
+  <div class="hero__glow hero__glow--red" aria-hidden="true">
+    <img src={glowRed.src} alt="" />
+  </div>
+  <span class="hero__line hero__line--left" aria-hidden="true"></span>
+  <span class="hero__line hero__line--right" aria-hidden="true"></span>
+
+  <div class="hero__content">
+    <p class="hero__tagline" lang="en">
+      {site.tagline}
+    </p>
+    <h1 class="hero__title">
+      <span class="phrase">街で一番、</span>
+      <span class="phrase">
+        <em class="hero__accent">ギラつく</em>仕事。
+      </span>
+    </h1>
+    <span class="hero__rule" aria-hidden="true"></span>
+    <p class="hero__lead">
+      "青いだけのガラス屋に、何ができる。"
+      <br />
+      <span class="phrase">黒と赤のYKGで、</span>
+      <span class="phrase">技術も稼ぎも派手に光らせろ。</span>
+    </p>
+    <ul class="hero__badges">
+      {badges.map((badge) => (
+        <li class="hero__badge">
+          <img src={dot.src} width={dot.width} height={dot.height} alt="" />
+          {badge}
+        </li>
+      ))}
+    </ul>
+    <div class="hero__actions">
+      <ArrowLink href={`#${sectionIds.contact}`} variant="glow">
+        お見積り・ご相談はこちら
+      </ArrowLink>
+      <ArrowLink href={`#${sectionIds.recruit}`} variant="outline">
+        採用情報を見る
+      </ArrowLink>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use 'sass:math';
+  @use '../styles/mixins' as *;
+
+  $hero-height: 760px;
+  $line-offset: math.div(110px, $design-width) * 100%;
+
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $hero-height;
+    overflow: clip;
+
+    @include mq($bp-sp) {
+      min-height: 0;
+    }
+
+    &__bg {
+      position: absolute;
+      inset: 0;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to bottom, rgba(#571217, 0.76), rgba($color-bg, 0.72));
+      }
+    }
+
+    &__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &__glow {
+      position: absolute;
+      pointer-events: none;
+
+      img {
+        position: absolute;
+        max-width: none;
+      }
+
+      // Figmaではぼかしぶんだけ素材が枠より大きく書き出されているため、枠の外側へ広げて配置する
+      &--pink {
+        top: -200px;
+        left: math.div(750px, $design-width) * 100%;
+        width: 700px;
+        height: 700px;
+
+        img {
+          inset: -42.86%;
+          width: 185.72%;
+          height: 185.72%;
+        }
+      }
+
+      &--red {
+        top: 400px;
+        left: math.div(-100px, $design-width) * 100%;
+        width: 600px;
+        height: 600px;
+
+        img {
+          inset: -46.67%;
+          width: 193.34%;
+          height: 193.34%;
+        }
+      }
+    }
+
+    &__line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      opacity: 0.9;
+      @include gradient-red;
+
+      &--left {
+        left: $line-offset;
+      }
+
+      &--right {
+        right: $line-offset;
+      }
+
+      @include mq($bp-sp) {
+        display: none;
+      }
+    }
+
+    &__content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 72px gutter();
+      text-align: center;
+
+      @include mq($bp-sp) {
+        gap: 24px;
+        width: 100%;
+      }
+    }
+
+    &__tagline {
+      color: $color-red;
+      font-family: $font-display;
+      font-size: clamp(18px, 2.08vw, 30px);
+      letter-spacing: 0.4em;
+      line-height: 1.2;
+      margin-right: -0.4em;
+      @include glow-text(14px);
+    }
+
+    &__title {
+      font-size: clamp(34px, 4.17vw, 60px);
+      font-weight: $weight-black;
+      line-height: 1.55;
+      @include glow-text(16px);
+    }
+
+    &__accent {
+      color: $color-red;
+      font-style: normal;
+    }
+
+    &__rule {
+      width: min(360px, 60%);
+      height: 2px;
+      @include gradient-red;
+    }
+
+    &__lead {
+      color: rgba($color-text, 0.95);
+      font-size: 16px;
+      line-height: 2;
+      text-shadow: 0 1px 6px rgba(#000, 0.5);
+
+      @include mq($bp-sp) {
+        font-size: 14px;
+      }
+    }
+
+    &__badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    &__badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: $weight-bold;
+      line-height: 1.45;
+      @include neon-frame;
+    }
+
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      @include mq($bp-sp) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        width: 100%;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import { sectionIds } from '../config/site';
+import { workCategories, works } from '../data/works';
+import { groupWorksByCategory } from '../lib/works';
+import SectionHeading from './SectionHeading.astro';
+import WorkCard from './WorkCard.astro';
+
+const groups = groupWorksByCategory(works, workCategories);
+---
+
+<section class="works" id={sectionIds.works}>
+  <div class="works__inner">
+    <SectionHeading en="WORKS" ja="施工実績" variant="neon" />
+    {groups.map((group) => (
+      <div class="works__group">
+        <h3 class="works__category">
+          <span class="works__category-ja">{group.category.label}</span>
+          <span class="works__category-en" lang="en">
+            {group.category.labelEn}
+          </span>
+        </h3>
+        {group.featured.length > 0 && (
+          <div class="works__grid works__grid--large">
+            {group.featured.map((item) => (
+              <WorkCard work={item.work} number={item.number} size="large" />
+            ))}
+          </div>
+        )}
+        {group.regular.length > 0 && (
+          <div class="works__grid">
+            {group.regular.map((item) => (
+              <WorkCard work={item.work} number={item.number} size="regular" />
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  $block-gap: 56px;
+  $block-gap-sp: 32px;
+
+  .works {
+    background-color: $color-bg;
+    @include section-space;
+
+    &__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $block-gap;
+      @include container;
+
+      @include mq($bp-sp) {
+        gap: $block-gap-sp;
+      }
+    }
+
+    &__group {
+      display: flex;
+      flex-direction: column;
+      gap: $block-gap;
+      width: 100%;
+      padding-top: 24px;
+
+      @include mq($bp-sp) {
+        gap: $block-gap-sp;
+      }
+    }
+
+    &__category {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      font-weight: $weight-bold;
+
+      &::before {
+        content: '';
+        width: 40px;
+        height: 2px;
+        background-color: $color-red;
+      }
+    }
+
+    &__category-ja {
+      font-size: clamp(20px, 1.67vw, 24px);
+      line-height: 1.45;
+    }
+
+    &__category-en {
+      color: $color-red;
+      font-family: $font-display;
+      font-size: 16px;
+      font-weight: $weight-regular;
+      letter-spacing: 0.24em;
+      line-height: 1.2;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+
+      @include mq($bp-tablet) {
+        gap: 16px;
+      }
+
+      @include mq($bp-sp) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      &--large {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        @include mq($bp-sp) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+type Props = {
+  href: string;
+  /** Visual style of the link button. */
+  variant: 'glow' | 'outline' | 'solid' | 'pink';
+  /** Opens the link in a new tab, for destinations outside this site. */
+  external?: boolean;
+};
+
+const { href, variant, external = false } = Astro.props;
+const externalAttributes = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a class:list={['arrow-link', `arrow-link--${variant}`]} href={href} {...externalAttributes}>
+  <span>
+    <slot />
+  </span>
+  <span class="arrow-link__arrow" aria-hidden="true">
+    →
+  </span>
+</a>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 48px;
+    color: $color-text;
+    font-size: 16px;
+    font-weight: $weight-bold;
+    line-height: 1.45;
+    transition:
+      filter $transition-base,
+      background-color $transition-base;
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+
+    &:hover &__arrow {
+      transform: translateX(4px);
+    }
+
+    &__arrow {
+      transition: transform $transition-base;
+    }
+
+    &--glow {
+      background-color: $color-red;
+      box-shadow: 0 0 28px $color-glow;
+    }
+
+    &--outline {
+      gap: 12px;
+      padding-inline: 44px;
+      border: 1.5px solid $color-red;
+      filter: drop-shadow(0 0 7px $color-glow);
+
+      &:hover {
+        background-color: rgba($color-red, 0.18);
+        filter: drop-shadow(0 0 7px $color-glow);
+      }
+
+      .arrow-link__arrow {
+        color: $color-red;
+      }
+    }
+
+    &--solid {
+      padding-block: 24px;
+      background-color: $color-red;
+      font-size: 17px;
+    }
+
+    &--pink {
+      gap: 12px;
+      padding-block: 20px;
+      background-color: $color-pink;
+    }
+
+    @include mq($bp-sp) {
+      justify-content: center;
+      width: 100%;
+      padding-inline: 24px;
+    }
+  }
+</style>

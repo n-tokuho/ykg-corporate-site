@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import type { Work } from '../data/works';
+
+type Props = {
+  work: Work;
+  /** Zero padded number shown over the image. */
+  number: string;
+  /** Large cards are used in the featured row. */
+  size: 'large' | 'regular';
+};
+
+const { work, number, size } = Astro.props;
+
+// 列数に応じた表示幅をブラウザへ伝え、必要以上に大きい画像を読み込ませない
+const sizes =
+  size === 'large' ? '(max-width: 767px) 100vw, 50vw' : '(max-width: 767px) 100vw, 33vw';
+---
+
+<article class:list={['work-card', `work-card--${size}`]}>
+  <div class="work-card__media">
+    <Image
+      class="work-card__image"
+      src={work.image}
+      alt={`${work.title}の施工写真`}
+      widths={[480, 800, 1200]}
+      sizes={sizes}
+    />
+    <span class="work-card__number" aria-hidden="true">
+      {number}
+    </span>
+  </div>
+  <div class="work-card__caption">
+    <p class="work-card__tag" lang="en">
+      {work.tag}
+    </p>
+    <h4 class="work-card__title">{work.title}</h4>
+  </div>
+</article>
+
+<style lang="scss">
+  @use '../styles/mixins' as *;
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: $color-bg-card;
+    @include neon-frame;
+
+    &__media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 240px;
+      overflow: hidden;
+
+      @include mq($bp-tablet) {
+        height: 180px;
+      }
+
+      @include mq($bp-sp) {
+        height: 240px;
+      }
+
+      // 写真を全体のダークトーンへなじませる赤みのオーバーレイ
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: rgba(#470a0d, 0.2);
+      }
+    }
+
+    &--large &__media {
+      height: 340px;
+
+      @include mq($bp-tablet) {
+        height: 260px;
+      }
+
+      @include mq($bp-sp) {
+        height: 240px;
+      }
+    }
+
+    &__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &__number {
+      position: relative;
+      z-index: 1;
+      color: $color-red;
+      font-family: $font-display;
+      font-size: 70px;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      opacity: 0.35;
+    }
+
+    &__caption {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 22px 28px 28px;
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(to right, $color-red, $color-red-light) 1;
+
+      @include mq($bp-tablet) {
+        padding: 18px 20px 22px;
+      }
+    }
+
+    &__tag {
+      color: $color-red;
+      font-family: $font-display;
+      font-size: 14px;
+      letter-spacing: 0.24em;
+      line-height: 1.2;
+    }
+
+    &__title {
+      font-size: 16px;
+      font-weight: $weight-bold;
+      line-height: 1.45;
+      // 折り返すときに単語の途中で切れて1文字だけ残るのを避ける
+      word-break: auto-phrase;
+    }
+  }
+</style>

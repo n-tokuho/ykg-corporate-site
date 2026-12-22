@@ -1,0 +1,41 @@
+// Colors
+$color-bg: #111111;
+$color-bg-card: #16161a;
+$color-bg-panel: #1a1a1c;
+$color-bg-message: #1d0d0e;
+$color-bg-recruit: #0d0d0e;
+$color-bg-footer: #0a0a0b;
+$color-red: #e63946;
+$color-red-light: #ff5261;
+$color-pink: #ff007f;
+$color-text: #f8f9fa;
+$color-text-muted: #9ea1a6;
+$color-border-red: rgba($color-red, 0.85);
+$color-glow: rgba($color-red, 0.75);
+$color-border-subtle: rgba($color-text, 0.12);
+$color-border-field: rgba($color-text, 0.15);
+
+// Typography
+$font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+$font-display: 'Bebas Neue', $font-jp;
+$font-heading-en: 'Archivo', $font-jp;
+$weight-regular: 400;
+$weight-bold: 700;
+$weight-black: 900;
+
+// Layout
+$design-width: 1440px;
+$content-width: 1240px;
+$gutter-max: 100px;
+$gutter-min: 24px;
+$header-height: 88px;
+$header-height-sp: 64px;
+$section-space: 120px;
+$section-space-sp: 72px;
+
+// Breakpoints (max-width)
+$bp-tablet: 1024px;
+$bp-sp: 767px;
+
+// Motion
+$transition-base: 0.25s ease;
