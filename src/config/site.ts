@@ -1,4 +1,5 @@
 import { toMailHref, toTelHref } from '../lib/contact';
+import { isIndexingAllowed } from '../lib/seo';
 
 /** A link shown in a navigation list. Items without `href` are rendered as plain text. */
 export type NavItem = {
@@ -26,6 +27,11 @@ export const site = {
   description:
     '株式会社YKGは東京のガラス工事会社です。マンション・オフィス・店舗のガラス施工、パーテーション、鏡の設置まで、確かな技術で対応します。施工スタッフも募集中。',
   lang: 'ja',
+} as const;
+
+// 公開準備が整うまで検索結果に出さないため、環境変数で明示的に許可したときだけインデックスさせる
+export const seo = {
+  allowIndexing: isIndexingAllowed(import.meta.env.PUBLIC_ALLOW_INDEXING),
 } as const;
 
 const tel = '080-4936-0656';

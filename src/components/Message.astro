@@ -4,6 +4,9 @@ import glowRed from '../assets/images/glow-red.svg';
 import portraitImage from '../assets/images/portrait.jpg';
 import { representative, sectionIds } from '../config/site';
 import SectionHeading from './SectionHeading.astro';
+
+// 代表写真は掲載するか未定のため一旦非表示にしている。掲載が決まったらtrueに戻す
+const SHOW_PORTRAIT = false;
 ---
 
 <section class="message" id={sectionIds.message}>
@@ -12,15 +15,17 @@ import SectionHeading from './SectionHeading.astro';
   </div>
   <div class="message__inner">
     <SectionHeading en="MESSAGE" ja="代表メッセージ" variant="neon" />
-    <div class="message__body">
-      <div class="message__portrait">
-        <Image
-          src={portraitImage}
-          alt={`${representative.role} ${representative.name}`}
-          widths={[380, 760]}
-          sizes="(max-width: 767px) 100vw, 380px"
-        />
-      </div>
+    <div class:list={['message__body', { 'message__body--text-only': !SHOW_PORTRAIT }]}>
+      {SHOW_PORTRAIT && (
+        <div class="message__portrait">
+          <Image
+            src={portraitImage}
+            alt={`${representative.role} ${representative.name}`}
+            widths={[380, 760]}
+            sizes="(max-width: 767px) 100vw, 380px"
+          />
+        </div>
+      )}
       <div class="message__text">
         <h3 class="message__title">
           培った技術を、
@@ -52,6 +57,8 @@ import SectionHeading from './SectionHeading.astro';
 <style lang="scss">
   @use 'sass:math';
   @use '../styles/mixins' as *;
+
+  $text-only-width: 800px;
 
   .message {
     position: relative;
@@ -97,6 +104,11 @@ import SectionHeading from './SectionHeading.astro';
 
       @include mq($bp-sp) {
         flex-direction: column;
+      }
+
+      // 写真がないと本文が横幅いっぱいに伸びて読みにくいため、幅を絞って中央に置く
+      &--text-only {
+        max-width: $text-only-width;
       }
     }
 

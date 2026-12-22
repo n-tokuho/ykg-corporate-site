@@ -4,20 +4,17 @@ import type { Work } from '../data/works';
 
 type Props = {
   work: Work;
-  /** Zero padded number shown over the image. */
+  /** Zero padded number shown in the corner of the image. */
   number: string;
-  /** Large cards are used in the featured row. */
-  size: 'large' | 'regular';
 };
 
-const { work, number, size } = Astro.props;
+const { work, number } = Astro.props;
 
-// 列数に応じた表示幅をブラウザへ伝え、必要以上に大きい画像を読み込ませない
-const sizes =
-  size === 'large' ? '(max-width: 767px) 100vw, 50vw' : '(max-width: 767px) 100vw, 33vw';
+// 列数(PC・タブレット3列、SP2列)に応じた表示幅をブラウザへ伝え、必要以上に大きい画像を読み込ませない
+const sizes = '(max-width: 767px) 50vw, 33vw';
 ---
 
-<article class:list={['work-card', `work-card--${size}`]}>
+<article class="work-card">
   <div class="work-card__media">
     <Image
       class="work-card__image"
@@ -25,6 +22,7 @@ const sizes =
       alt={`${work.title}の施工写真`}
       widths={[480, 800, 1200]}
       sizes={sizes}
+      style={work.imagePosition ? `object-position: ${work.imagePosition}` : undefined}
     />
     <span class="work-card__number" aria-hidden="true">
       {number}
@@ -44,25 +42,16 @@ const sizes =
   .work-card {
     display: flex;
     flex-direction: column;
+    width: 100%;
     min-width: 0;
     background-color: $color-bg-card;
     @include neon-frame;
 
     &__media {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 240px;
+      // クライアント支給の写真は縦位置が大半なので、縦長の枠で統一する
+      aspect-ratio: 3 / 4;
       overflow: hidden;
-
-      @include mq($bp-tablet) {
-        height: 180px;
-      }
-
-      @include mq($bp-sp) {
-        height: 240px;
-      }
 
       // 写真を全体のダークトーンへなじませる赤みのオーバーレイ
       &::after {
@@ -70,18 +59,6 @@ const sizes =
         position: absolute;
         inset: 0;
         background-color: rgba(#470a0d, 0.2);
-      }
-    }
-
-    &--large &__media {
-      height: 340px;
-
-      @include mq($bp-tablet) {
-        height: 260px;
-      }
-
-      @include mq($bp-sp) {
-        height: 240px;
       }
     }
 
@@ -94,14 +71,23 @@ const sizes =
     }
 
     &__number {
-      position: relative;
+      position: absolute;
+      top: 12px;
+      left: 16px;
       z-index: 1;
-      color: $color-red;
+      color: $color-text;
       font-family: $font-display;
-      font-size: 70px;
+      font-size: 32px;
       letter-spacing: 0.06em;
-      line-height: 1.2;
-      opacity: 0.35;
+      line-height: 1;
+      // 実写真の上でも読めるよう、背景色の影で縁取る
+      text-shadow: 0 0 12px rgba($color-bg, 0.9);
+
+      @include mq($bp-sp) {
+        top: 8px;
+        left: 10px;
+        font-size: 22px;
+      }
     }
 
     &__caption {
@@ -112,8 +98,16 @@ const sizes =
       border-top: 2px solid transparent;
       border-image: linear-gradient(to right, $color-red, $color-red-light) 1;
 
+      // タイトルの行数が違っても、同じ行のカードの高さがそろうようにする
+      flex: 1;
+
       @include mq($bp-tablet) {
         padding: 18px 20px 22px;
+      }
+
+      @include mq($bp-sp) {
+        gap: 6px;
+        padding: 12px 12px 14px;
       }
     }
 
@@ -123,12 +117,22 @@ const sizes =
       font-size: 14px;
       letter-spacing: 0.24em;
       line-height: 1.2;
+
+      @include mq($bp-sp) {
+        font-size: 12px;
+        letter-spacing: 0.16em;
+      }
     }
 
     &__title {
       font-size: 16px;
       font-weight: $weight-bold;
       line-height: 1.45;
+
+      @include mq($bp-sp) {
+        font-size: 13px;
+      }
+
       // 折り返すときに単語の途中で切れて1文字だけ残るのを避ける
       word-break: auto-phrase;
     }
